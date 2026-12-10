@@ -105,7 +105,7 @@ const Model = {
   ],
 
   // ---- Data Loading ----
-  CACHE_KEY: "p3r-github-repos-v3",
+  CACHE_KEY: "p3r-github-repos-v4",
   CACHE_DURATION: 1000 * 60 * 30, // 30 minutes
 
   async loadAllData() {
@@ -168,8 +168,8 @@ const Model = {
         .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
 
       // Fetch README for each repo to get better descriptions
-      // Limit to first 8 repos to avoid rate limiting
-      const reposToFetch = filteredRepos.slice(0, 8);
+      // Limit to first 20 repos to avoid rate limiting
+      const reposToFetch = filteredRepos.slice(0, 20);
       const reposWithReadme = await Promise.all(reposToFetch.map(async (repo) => {
         let readmeContent = "";
         try {
