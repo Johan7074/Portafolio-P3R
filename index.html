@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johan Montealegre · Portafolio P3R</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home">
+
+<!-- Background art layers -->
+<div id="bg" aria-hidden="true">
+  <!-- Home video: fixed on viewport (breaks out of #bg inset:-6vmax) - FIRST child -->
+  <div id="home-video-wrapper" aria-hidden="true">
+    <video id="art-home" class="menu-art-hero"
+         autoplay muted loop playsinline
+         onloadeddata="document.body.classList.add('has-art-home')" onerror="this.remove()">
+      <source src="assets/menus/home.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- SKILLS: video background (fixed, like home) -->
+  <div class="menu-art-wrapper" id="art-skills-wrapper" aria-hidden="true">
+    <video class="menu-art-video" id="art-skills"
+         autoplay muted loop playsinline preload="auto"
+         onloadeddata="document.body.classList.add('has-art-skills')" onerror="console.error('Error cargando skills.mp4')">
+      <source src="assets/menus/skills.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- ABOUT: video background (fixed, like home) -->
+  <div class="menu-art-wrapper" id="art-about-wrapper" aria-hidden="true">
+    <video class="menu-art-video" id="art-about"
+         autoplay muted loop playsinline preload="auto"
+         onloadeddata="document.body.classList.add('has-art-about')" onerror="console.error('Error cargando about.mp4')">
+      <source src="assets/menus/about.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="bg-layer" id="bg-stripes"></div>
+  <svg class="bg-star" style="left:6%;top:8%;width:26vmax;height:26vmax" viewBox="0 0 100 100">
+    <polygon points="50,0 60,35 98,35 68,57 78,94 50,72 22,94 32,57 2,35 40,35" fill="#000"/>
+  </svg>
+  <svg class="bg-star s2" style="right:4%;bottom:6%;width:34vmax;height:34vmax" viewBox="0 0 100 100">
+    <polygon points="50,0 60,35 98,35 68,57 78,94 50,72 22,94 32,57 2,35 40,35" fill="#fff"/>
+  </svg>
+  <!-- Per-screen menu artwork (images) -->
+  <img class="menu-art" id="art-projects" src="assets/menus/proyectos.jpg" alt=""
+       onload="document.body.classList.add('has-art-projects')" onerror="this.remove()">
+  <img class="menu-art" id="art-contact" src="assets/menus/contacto.PNG" alt=""
+       onload="document.body.classList.add('has-art-contact')" onerror="this.remove()">
+  <div class="bg-layer" id="bg-halftone"></div>
+  <div class="bg-layer" id="bg-vignette"></div>
+</div>
+
+<div id="slash" aria-hidden="true"></div>
+
+<!-- Screen transition wipe -->
+<div id="wipe" aria-hidden="true">
+  <div class="pane p3"></div>
+  <div class="pane p2"></div>
+  <div class="pane p1"></div>
+  <div class="flash"></div>
+</div>
+
+<!-- Audio toggle -->
+<button id="audio-toggle" aria-label="Activar audio" hidden tabindex="-1">🔇</button>
+
+<!-- Background music -->
+<audio id="bg-music" src="assets/audio/Color%20Your%20Night.m4a" loop preload="auto" hidden></audio>
+
+<div id="shell">
+  <div id="hud-top">
+    <div class="hud-tag">Portafolio P3R</div>
+    <div class="hud-tag alt">Johan Romero · ADSO SENA</div>
+  </div>
+
+  <div id="stage">
+
+    <!-- HOME / DASHBOARD -->
+    <section class="screen" id="screen-home" aria-label="Inicio">
+      <div id="intro-eyebrow">Portafolio de Desarrollo</div>
+      <h1 id="big-name">
+        <span class="ransom" data-ransom="JOHAN"></span>
+        <span class="ransom" data-ransom="ROMERO" data-custom-sizes='{"0":1.3,"2":0.7}'></span>
+      </h1>
+      <p id="tagline">
+        Estudiante de Análisis y Desarrollo de Software (ADSO) en el SENA.<br>
+        Desarrollo Web • Bases de Datos • UI/UX • Git & DevOps
+      </p>
+      <nav id="menu" aria-label="Secciones principales">
+        <button class="menu-item" data-target="projects">
+          <span class="ransom" data-ransom="PROYECTOS"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="skills">
+          <span class="ransom" data-ransom="HABILIDADES" data-first-large="true"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="about">
+          <span class="ransom" data-ransom="ABOUT"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="contact">
+          <span class="ransom" data-ransom="CONTACTO"></span><span class="cursor-mark">◀</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="screen sub" id="screen-projects" aria-label="Proyectos">
+      <div class="screen-head"><span class="ransom" data-ransom="PROYECTOS"></span></div>
+      <button class="back-hint" data-back>ESC · Volver</button>
+
+      <div class="grid-label"><span class="bar"></span>Destacados</div>
+      <div id="feat-grid" class="grid" role="list" aria-label="Proyectos destacados"></div>
+
+      <div class="grid-label"><span class="bar"></span>Todos los repositorios</div>
+      <div id="repo-status">Cargando repositorios de GitHub…</div>
+      <div id="repo-grid" class="grid" role="list" aria-label="Todos los repositorios"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="screen sub" id="screen-skills" aria-label="Habilidades">
+      <div class="screen-head"><span class="ransom" data-ransom="HABILIDADES"></span></div>
+      <button class="back-hint" data-back>ESC · Volver</button>
+      <div id="skills-body"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="screen sub align-right" id="screen-about" aria-label="About">
+      <div class="screen-head"><span class="ransom" data-ransom="ABOUT"></span></div>
+      <button class="back-hint" data-back>ESC · Volver</button>
+
+      <div class="paper" id="about-paper">
+        <!-- Profile photo -->
+        <figure class="about-photo">
+          <img src="assets/images/Me.jpeg" alt="Johan Montealegre" onerror="this.style.display='none'">
+          <figcaption>JOHAN · GIRARDOT</figcaption>
+        </figure>
+
+        <!-- INTRODUCTION -->
+        <p class="quote">
+          Soy un <strong class="about-highlight">estudiante de Tecnología en Análisis y Desarrollo de Software (ADSO)</strong>
+          en el SENA (etapa lectiva), en búsqueda de contrato de aprendizaje.
+        </p>
+
+        <br>
+
+        <!-- PERFIL PROFESIONAL -->
+        <p>
+          Cuento con <strong class="about-highlight">bases sólidas en desarrollo web, bases de datos, diseño UI/UX y levantamiento de requerimientos</strong>.
+          Me motiva la creación de interfaces claras y usables, así como la resolución estructurada de problemas.
+        </p>
+
+        <br>
+
+        <!-- HABILIDADES TÉCNICAS -->
+        <p>
+          Mis <strong class="about-highlight">lenguajes de programación</strong> principales son
+          <strong class="about-highlight">JavaScript, Python, HTML5, CSS3, SQL</strong>.
+          En bases de datos trabajo con <strong class="about-highlight">PostgreSQL, MySQL, MongoDB</strong>
+          (diseño de esquemas y optimización de consultas).
+        </p>
+
+        <br>
+
+        <p>
+          Para <strong class="about-highlight">diseño UI/UX y requerimientos</strong> uso
+          <strong class="about-highlight">Figma, prototipado de interfaces, levantamiento y redacción de historias de usuario</strong>.
+        </p>
+
+        <br>
+
+        <p>
+          En <strong class="about-highlight">herramientas y DevOps</strong> manejo
+          <strong class="about-highlight">Git, GitHub, Docker, CI/CD (GitHub Actions), Linux</strong>.
+        </p>
+
+        <br>
+
+        <p>
+          Tengo experiencia en <strong class="about-highlight">flujo de trabajo con IA</strong>:
+          integración de asistentes de código como <strong class="about-highlight">Claude Code, GitHub Copilot</strong>
+          para refactorización, generación de pruebas y optimización del desarrollo.
+        </p>
+
+        <br>
+
+        <!-- FORMACIÓN -->
+        <p>
+          <strong class="about-highlight">Tecnólogo en Análisis y Desarrollo de Software (ADSO)</strong> —
+          Servicio Nacional de Aprendizaje (SENA) | 2026 – En curso (Etapa Lectiva).
+        </p>
+
+        <br>
+
+        <!-- QUOTE - Movida aquí después de Formación -->
+        <p class="about-quote">
+          <strong>“Lo importante es no dejar de cuestionarse a sí mismo.”</strong>
+          <br>— Albert Einstein
+        </p>
+
+        <br>
+
+        <p>
+          Desarrollo de ejercicios prácticos y laboratorios enfocados en lógica de programación,
+          modelado de bases de datos relacionales/no relacionales y arquitectura web.
+          Levantamiento de requerimientos funcionales y no funcionales, documentación técnica y creación de
+          historias de usuario bajo metodologías ágiles.
+          Implementación de control de versiones colaborativo con Git y GitHub.
+        </p>
+
+        <br>
+
+        <!-- COMPETENCIAS -->
+        <p>
+          <strong class="about-highlight">Competencias profesionales:</strong>
+          Resolución estructurada de problemas y pensamiento analítico.
+          Autonomía y aprendizaje continuo.
+          Análisis de datos y modelado lógico.
+          Comunicación efectiva para la documentación de requerimientos técnicos.
+        </p>
+      </div>
+
+      <!-- CV BUTTON -->
+      <a class="cv-btn" href="assets/cv/Johan_Montealegre_CV.pdf" download="Johan_Montealegre_CV.pdf">
+        <span>⬇ Descargar CV (PDF)</span>
+      </a>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="screen sub align-right" id="screen-contact" aria-label="Contacto">
+      <div class="screen-head"><span class="ransom" data-ransom="CONTACTO"></span></div>
+      <button class="back-hint" data-back>ESC · Volver</button>
+      <div class="paper" style="max-width:620px">
+        <p>Estoy abierto a <strong>oportunidades de contrato de aprendizaje</strong> y colaboraciones en desarrollo web.
+        Escríbeme y te respondo directo al correo, o encuéntrame en:</p>
+      </div>
+      <div class="contact-list">
+        <a class="contact-chip" href="mailto:johanromero7074@gmail.com"><span>Email ✉</span></a>
+        <a class="contact-chip" href="https://github.com/Johan7074" target="_blank" rel="noopener"><span>GitHub ↗</span></a>
+        <a class="contact-chip" href="https://linkedin.com/in/johan-montealegre" target="_blank" rel="noopener"><span>LinkedIn ↗</span></a>
+        <a class="contact-chip" href="assets/cv/Johan_Montealegre_CV.pdf" download="Johan_Montealegre_CV.pdf"><span>CV ⬇</span></a>
+      </div>
+
+      <!-- Message form -->
+      <form id="contact-form" class="paper" style="max-width:620px" novalidate>
+        <div class="form-head">Enviar mensaje</div>
+        <label class="field">
+          <span>Nombre</span>
+          <input type="text" name="name" required maxlength="100" autocomplete="name">
+        </label>
+        <label class="field">
+          <span>Tu email</span>
+          <input type="email" name="email" required maxlength="150" autocomplete="email">
+        </label>
+        <label class="field">
+          <span>Mensaje</span>
+          <textarea name="message" required rows="5" maxlength="3000"></textarea>
+        </label>
+        <!-- honeypot -->
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off"
+               style="position:absolute;left:-5000px" aria-hidden="true">
+        <div class="form-foot">
+          <button type="submit" class="cv-btn form-send"><span>Enviar ➤</span></button>
+          <div id="form-status" role="status"></div>
+        </div>
+      </form>
+    </section>
+
+  </div>
+
+  <div id="hud-bottom">
+    <span><span class="key">↑↓</span>Navegar</span>
+    <span><span class="key">←→</span>Cambiar pestaña</span>
+    <span><span class="key">Enter</span>Confirmar</span>
+    <span><span class="key">Esc</span>Volver</span>
+    <span style="margin-left:auto;opacity:.8" id="clock"></span>
+  </div>
+</div>
+
+<!-- Project Detail Modal -->
+<div id="detail-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-backdrop" tabindex="-1"></div>
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Cerrar">×</button>
+    <div class="modal-header">
+      <div class="modal-tag" id="modal-tag"></div>
+      <h2 id="modal-title" class="modal-name"></h2>
+      <div class="modal-meta" id="modal-meta"></div>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <!-- Filled dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- MVC: model = data, view = DOM, controller = events -->
+<script src="js/model.js" defer></script>
+<script src="js/view.js" defer></script>
+<script src="js/controller.js" defer></script>
+</body>
+</html>
